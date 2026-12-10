@@ -42,3 +42,9 @@ sha256sum hermes-android-1.0.apk
 ```powershell
 Get-FileHash hermes-android-1.0.apk -Algorithm SHA256
 ```
+
+## Microfone
+
+O WebView segue a regra do navegador: `getUserMedia` exige contexto seguro. Em `http://` a página recebe `navigator.mediaDevices === undefined` e mostra o aviso de conexão segura.
+
+Para usar o microfone, sirva o painel por HTTPS (Tailscale Serve, proxy TLS ou túnel) e aponte o app para essa URL. Com certificado válido, deixe "Ignorar certificado" desligado.
