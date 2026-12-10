@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes para Android — APK</title>
+<meta name="description" content="App Android do painel web do Hermes. Servidor configurável, conexão direta, APK assinado.">
+<meta property="og:title" content="Hermes para Android">
+<meta property="og:description" content="Cliente Android para o painel web do Hermes — servidor configurável.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101012'/%3E%3Cpath d='M20 14h6v36h-6zM38 14h6v36h-6zM26 29h12v6H26z' fill='%23C9A227'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #08080a;
+    --panel: #101012;
+    --panel-2: #15151a;
+    --line: #24242b;
+    --ink: #f2f2f2;
+    --muted: #9a9a9a;
+    --gold: #c9a227;
+    --gold-2: #e5c14b;
+    --radius: 14px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(201,162,39,.16), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(201,162,39,.07), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 72px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
+  .logo { width: 54px; height: 54px; flex: 0 0 auto; }
+  .brand { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .brand strong { display: block; color: var(--ink); font-size: 17px; letter-spacing: .04em; text-transform: none; font-weight: 650; margin-top: 2px; }
+  h1 { font-size: clamp(30px, 5.2vw, 46px); line-height: 1.08; margin: 0 0 12px; letter-spacing: -.02em; }
+  h1 em { color: var(--gold); font-style: normal; }
+  .lede { color: var(--muted); font-size: 17px; max-width: 60ch; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 22px; align-items: start; }
+  .card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .dl { display: flex; flex-direction: column; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 16px 20px;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: #12100a; text-decoration: none; font-weight: 750; font-size: 17px;
+    border-radius: 11px; border: 0;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .hash {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    word-break: break-all; background: #0c0c0f; border: 1px solid var(--line);
+    border-radius: 9px; padding: 10px 12px;
+  }
+  .hash span { color: var(--gold-2); }
+  h2 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 34px 0 14px; font-weight: 600; }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 9px; }
+  li b { color: var(--gold-2); font-weight: 600; }
+  code { font-family: var(--mono); font-size: 13px; background: #0c0c0f; border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; color: var(--gold-2); }
+  .shot { width: 100%; border-radius: 16px; border: 1px solid var(--line); display: block; }
+  .shot-cap { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  td:first-child { white-space: nowrap; color: var(--muted); }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
+  footer a { color: var(--gold-2); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 780px) {
+    .grid { grid-template-columns: 1fr; }
+    .wrap { padding-top: 28px; }
+    .shot { max-width: 320px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="1" y="1" width="62" height="62" rx="15" fill="#101012" stroke="#c9a227" stroke-width="2.5"/>
+      <path d="M20 14h6v36h-6zM38 14h6v36h-6zM26 29h12v6H26z" fill="#c9a227"/>
+    </svg>
+    <div class="brand">Hermes Agent
+      <strong>Painel no celular</strong>
+    </div>
+  </header>
+
+  <h1>Hermes para <em>Android</em></h1>
+  <p class="lede">Cliente nativo que abre o painel web do Hermes em tela cheia, com endereço de servidor configurável. Feito para acessar o seu Hermes de qualquer rede, sem navegador no caminho.</p>
+
+  <div class="grid">
+    <div class="card dl">
+      <a class="btn" href="https://github.com/carlossaldanha/hermes-android/releases/latest/download/hermes-android-1.0.apk">
+        Baixar APK · v1.0
+      </a>
+      <div class="meta">
+        <span><b>80 KB</b></span>
+        <span>Android <b>7.0+</b> (API 24)</span>
+        <span>Assinado <b>release</b></span>
+      </div>
+      <div class="hash">
+        SHA-256<br><span>cfae923593ed904d35454cd8d215de431134c758ce7d7a1b1ff0781b0a468b9e</span>
+      </div>
+      <div class="meta">
+        <span>Servidor padrão: <b>smarttechserver.ddns.net:9120</b></span>
+      </div>
+    </div>
+
+    <div>
+      <img class="shot" src="shots/app-login.png" alt="Tela de login do painel Hermes dentro do app Android" width="1080" height="2400" loading="lazy">
+      <div class="shot-cap">App conectado ao painel, tela de login</div>
+    </div>
+  </div>
+
+  <h2>Instalação</h2>
+  <ol>
+    <li>Baixe o APK no celular pelo botão acima.</li>
+    <li>Abra o arquivo baixado. Se o Android bloquear, toque em <b>Configurações</b> e permita <b>instalar apps desconhecidos</b> para o navegador ou gerenciador de arquivos.</li>
+    <li>Instale e abra o <b>Hermes</b>.</li>
+    <li>Confirme o endereço do servidor e toque em <b>Conectar</b>.</li>
+    <li>Faça login no painel normalmente — a sessão fica salva no app.</li>
+  </ol>
+
+  <h2>Servidor configurável</h2>
+  <p class="lede" style="margin-bottom:12px">O endereço não fica preso no código: na primeira abertura o app pede a URL, e o menu <code>⋮</code> reabre a configuração a qualquer momento.</p>
+  <table>
+    <tr><th>Campo</th><th>O que aceita</th></tr>
+    <tr><td>URL do servidor</td><td><code>http://smarttechserver.ddns.net:9120</code>, <code>http://192.168.1.10:9120</code> ou <code>https://seu-host:9120</code>. Sem esquema, o app assume <code>http://</code>.</td></tr>
+    <tr><td>Certificado próprio</td><td>Marque <b>Ignorar certificado HTTPS próprio</b> só se o servidor usar certificado autoassinado.</td></tr>
+    <tr><td>Menu ⋮</td><td>Recarregar · Configurar servidor · Abrir no navegador · Limpar cookies e recarregar.</td></tr>
+  </table>
+
+  <h2>O que o app faz</h2>
+  <ul>
+    <li>WebView em tela cheia com JavaScript, cookies e armazenamento de sessão — o login do painel funciona como no navegador.</li>
+    <li>Botão voltar do Android respeita o histórico do painel; sai do app só com toque duplo.</li>
+    <li>Upload de arquivos e downloads vão para a pasta de Downloads do aparelho.</li>
+    <li>Captura de áudio liberada apenas para o próprio servidor configurado.</li>
+    <li>Sem permissões de localização, contatos ou telemetria.</li>
+  </ul>
+
+  <h2>Verificar o arquivo</h2>
+  <p class="lede" style="margin-bottom:10px">O hash da página é o mesmo do binário publicado na release. Para conferir no PC:</p>
+  <div class="hash" style="margin-bottom:8px">sha256sum hermes-android-1.0.apk<br><span>cfae923593ed904d35454cd8d215de431134c758ce7d7a1b1ff0781b0a468b9e</span></div>
+  <p class="lede" style="margin-bottom:0">No PowerShell: <code>Get-FileHash hermes-android-1.0.apk -Algorithm SHA256</code></p>
+
+  <footer>
+    <span>Fonte: <a href="https://github.com/carlossaldanha/hermes-android">github.com/carlossaldanha/hermes-android</a></span>
+    <span>Pacote <code>com.hermes.mobile</code></span>
+  </footer>
+</div>
+</body>
+</html>
