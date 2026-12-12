@@ -10,11 +10,11 @@ APK do painel web do Hermes para Android. Cliente WebView em tela cheia, com end
 | Item | Valor |
 |---|---|
 | Package | `com.hermes.mobile` |
-| Versão | 1.3 (versionCode 4) |
+| Versão | 1.4 (versionCode 5) |
 | Android mínimo | 7.0 (API 24) |
 | targetSdk | 34 |
-| Tamanho | 1.580.573 bytes (~1,5 MB) |
-| SHA-256 | `3c03a6ff665a1ea7291480d49a03f58c97ee110773f37f68c31255254e8fa497` |
+| Tamanho | 1.582.325 bytes (~1.5 MB) |
+| SHA-256 | `745fd3087b27d7672469db3f8307bc9a8b500b8384082bae8b50850932c69f44` |
 | Assinatura | release, `CN=Hermes Mobile, O=Carlos, C=BR` |
 
 ## Atualizações
@@ -25,6 +25,19 @@ O app consulta `api.github.com/repos/carlossaldanha/hermes-android/releases/late
 - a qualquer momento pelo menu ⋮ → **Verificar atualização**.
 
 Se houver versão maior, mostra o diálogo com versão e tamanho, baixa o APK com o `DownloadManager` (polling do status a cada 2 s — o broadcast `ACTION_DOWNLOAD_COMPLETE` não chega com `RECEIVER_NOT_EXPORTED`) e abre o instalador pelo `FileProvider` (`com.hermes.mobile.updates`). Na primeira vez o Android pede para autorizar o Hermes a instalar apps (`REQUEST_INSTALL_PACKAGES`); o app abre essa tela quando a permissão falta.
+
+## Desempenho
+
+**Modo desempenho** (menu ⋮ → Modo desempenho; liga sozinho quando `ActivityManager.isLowRamDevice()` é verdadeiro): injeta CSS que remove animações, transições, `backdrop-filter`, `filter`, sombras e troca webfonts pela fonte do sistema; além disso bloqueia `fonts.googleapis.com` e `fonts.gstatic.com` no `shouldInterceptRequest`.
+
+Medido no emulador com uma página de estresse (150 cards com blur/gradientes/animação), 8 rolagens:
+
+| Métrica | Desligado | Ligado |
+|---|---:|---:|
+| Frames janky | 88/149 (59,1%) | 3/186 (1,6%) |
+| 90º percentil | 65 ms | 28 ms |
+| 95º percentil | 73 ms | 30 ms |
+| Carga com cache frio | 372 ms | 57 ms |
 
 ## Configuração
 
@@ -51,7 +64,7 @@ Para usar o microfone, sirva o painel por HTTPS (Tailscale Serve, proxy TLS ou t
 
 ```bash
 sha256sum hermes-android.apk
-# 3c03a6ff665a1ea7291480d49a03f58c97ee110773f37f68c31255254e8fa497
+# 745fd3087b27d7672469db3f8307bc9a8b500b8384082bae8b50850932c69f44
 ```
 
 ```powershell
